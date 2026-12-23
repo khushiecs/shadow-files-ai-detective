@@ -218,7 +218,7 @@ const server = http.createServer(async (req, res) => {
   res.end('Method Not Allowed');
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+server.listen(PORT, '0.0.0.0', () => {
   const ai = getAiConfig();
   console.log(`\n  SHADOW FILES: THE AI DETECTIVE`);
   console.log(`  Server running at http://localhost:${PORT}`);
