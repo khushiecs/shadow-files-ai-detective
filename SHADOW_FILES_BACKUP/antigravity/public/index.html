@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOW FILES: THE AI DETECTIVE</title>
+  <meta name="description" content="Explore cinematic crime scenes, interrogate suspects, analyze clues on an interactive evidence board, and solve five noir mysteries with Sherlock AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/screens.css" />
+</head>
+<body>
+  <!-- Ambient Background Rain / Dust Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Global Toast Notifications -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation HUD (visible outside Main Menu) -->
+  <header id="global-hud" class="global-hud hidden">
+    <div class="hud-left">
+      <button id="hud-home-btn" class="hud-brand" type="button" title="Return to Main Menu">
+        <span class="brand-glyph">◈</span>
+        <span class="brand-label">SHADOW FILES</span>
+      </button>
+      <div id="hud-case-pill" class="hud-case-pill hidden">
+        <span class="pill-case-num" id="hud-case-num">CASE 01</span>
+        <span class="pill-divider">/</span>
+        <span class="pill-case-title" id="hud-case-title">The Missing Diamond</span>
+      </div>
+    </div>
+
+    <nav id="hud-case-nav" class="hud-case-nav hidden" aria-label="Investigation Tabs">
+      <button class="nav-tab" data-screen="investigation" type="button">
+        <span class="tab-icon">⌕</span><span>Scene</span>
+      </button>
+      <button class="nav-tab" data-screen="evidence" type="button">
+        <span class="tab-icon">◆</span><span>Evidence</span>
+        <span class="tab-badge" id="nav-clue-count">0</span>
+      </button>
+      <button class="nav-tab" data-screen="interrogation" type="button">
+        <span class="tab-icon">◈</span><span>Interrogate</span>
+      </button>
+      <button class="nav-tab" data-screen="board" type="button">
+        <span class="tab-icon">☍</span><span>Board</span>
+      </button>
+      <button class="nav-tab nav-tab-gold" data-screen="accusation" type="button">
+        <span class="tab-icon">⚖</span><span>Accuse</span>
+      </button>
+    </nav>
+
+    <div class="hud-right">
+      <div id="hud-timer" class="hud-metric hidden" title="Investigation Time">
+        <span class="metric-label">TIME</span>
+        <span id="hud-timer-value" class="mono">00:00</span>
+      </div>
+      <button id="hud-sherlock-btn" class="hud-icon-btn hud-sherlock-trigger hidden" type="button" title="Open SHERLOCK AI Assistant">
+        <span class="sherlock-dot"></span>
+        <span>SHERLOCK AI</span>
+      </button>
+      <button id="hud-mute-btn" class="hud-icon-btn" type="button" title="Toggle Audio">🔊</button>
+      <button id="hud-settings-btn" class="hud-icon-btn" type="button" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- Main Dynamic App Container -->
+  <main id="app-root" class="app-root">
+    <!-- Screens rendered cleanly by main.js -->
+    <section id="screen-container" class="screen-container"></section>
+  </main>
+
+  <!-- Floating SHERLOCK AI Drawer -->
+  <aside id="sherlock-drawer" class="sherlock-drawer hidden" aria-label="Sherlock AI Assistant">
+    <div class="sherlock-header">
+      <div class="sherlock-title-wrap">
+        <span class="sherlock-orb"></span>
+        <div>
+          <h3>SHERLOCK AI</h3>
+          <span id="sherlock-mode-badge" class="sherlock-mode">Local Reasoning Engine</span>
+        </div>
+      </div>
+      <button id="sherlock-close-btn" class="icon-close" type="button" aria-label="Close Sherlock AI">✕</button>
+    </div>
+
+    <div class="sherlock-quick-actions">
+      <button class="quick-chip" data-sherlock-prompt="I'm stuck. Where should I investigate next?" type="button">Hint Next Step</button>
+      <button class="quick-chip" data-sherlock-prompt="Do any suspects have contradictions I can expose?" type="button">Find Lies</button>
+      <button class="quick-chip" data-sherlock-prompt="What clues should I connect on the Evidence Board?" type="button">Suggest Links</button>
+    </div>
+
+    <div id="sherlock-messages" class="sherlock-messages"></div>
+
+    <form id="sherlock-form" class="sherlock-form">
+      <input id="sherlock-input" type="text" placeholder="Ask about a clue, alibi, or room..." autocomplete="off" maxlength="280" />
+      <button class="btn btn-gold btn-sm" type="submit">Ask</button>
+    </form>
+  </aside>
+
+  <!-- Generic Modal Host (Inspect Evidence, Settings, How to Play, Confirmations) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-dialog" class="modal-dialog"></div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

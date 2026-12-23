@@ -1,0 +1,13 @@
+{
+  "name": "shadow-files-ai-detective",
+  "version": "1.0.0",
+  "description": "Shadow Files: The AI Detective — Interactive AI-powered noir mystery game",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
